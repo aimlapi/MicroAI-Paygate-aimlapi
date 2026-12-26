@@ -22,7 +22,10 @@ services:
       - AIMLAPI_API_KEY
       - AIMLAPI_MODEL
       # With AI_PROVIDER=ollama under Compose, point OLLAMA_URL at a host the
-      # container can reach (e.g. http://host.docker.internal:11434).
+      # container can reach. On Docker Desktop that is e.g.
+      # http://host.docker.internal:11434; on native Docker Engine (Linux) that
+      # name does not resolve unless the gateway service also gets
+      # extra_hosts: ["host.docker.internal:host-gateway"].
       - OLLAMA_URL
       - OLLAMA_MODEL
       - SERVER_WALLET_PRIVATE_KEY
